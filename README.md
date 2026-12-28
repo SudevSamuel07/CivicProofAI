@@ -15,13 +15,14 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --no-access-log
 ```
 
-Visit http://127.0.0.1:8000 and use only fictional data. Open /docs for OpenAPI. No keys or environment file needed. If port 8000 is occupied check /health for an existing instance or append --port 8001. Stop with Ctrl+C. For container testing start Docker Desktop and run docker compose up --build instead, then docker compose down. A missing Linux engine pipe means Docker is unavailable.
+After starting Uvicorn, open the address printed in your terminal on the same computer. Each developer runs a separate local instance. Use only fictional data. Append `/docs` for interactive API documentation. No keys or environment file needed. If port 8000 is occupied check /health for an existing instance or append --port 8001. Stop with Ctrl+C. For container testing start Docker Desktop and run docker compose up --build instead, then docker compose down. A missing Linux engine pipe means Docker is unavailable.
 
-In a second PowerShell window:
+In a second PowerShell window, paste the address printed by Uvicorn when prompted. The benchmark uses the default port 8000.
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:8000/health
-(Invoke-RestMethod http://127.0.0.1:8000/v1/discover -Method Post -ContentType application/json -Body '{"state":"Telangana","age":52}').results | Format-Table id,result
+$baseUrl = (Read-Host "Local server address").TrimEnd("/")
+Invoke-RestMethod "$baseUrl/health"
+(Invoke-RestMethod "$baseUrl/v1/discover" -Method Post -ContentType application/json -Body '{"state":"Telangana","age":52}').results | Format-Table id,result
 .\.venv\Scripts\python.exe benchmark.py
 ```
 
