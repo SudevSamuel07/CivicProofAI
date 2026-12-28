@@ -1,0 +1,90 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.1",
+  "packages": {
+    "fastapi": "0.170.1",
+    "uvicorn": "0.58.0",
+    "pydantic": "2.14.4"
+  },
+  "model": null,
+  "concurrency": 1,
+  "repetitions": 3,
+  "profiles": [
+    {
+      "state": "Telangana",
+      "age": 17
+    },
+    {
+      "state": "Telangana",
+      "age": 18
+    },
+    {
+      "state": "Telangana",
+      "age": 51
+    },
+    {
+      "state": "Telangana",
+      "age": 70
+    },
+    {
+      "state": "Telangana",
+      "age": 71
+    },
+    {
+      "state": "Karnataka",
+      "age": 17
+    },
+    {
+      "state": "Karnataka",
+      "age": 18
+    },
+    {
+      "state": "Karnataka",
+      "age": 51
+    },
+    {
+      "state": "Karnataka",
+      "age": 70
+    },
+    {
+      "state": "Karnataka",
+      "age": 71
+    }
+  ],
+  "requests": 30,
+  "elapsed_seconds": 2.069241199991666,
+  "failures": [],
+  "raw_ms": [
+    100.71,
+    63.57,
+    66.933,
+    74.659,
+    78.775,
+    86.998,
+    65.702,
+    64.405,
+    65.133,
+    61.813,
+    73.465,
+    83.605,
+    69.204,
+    147.551,
+    66.611,
+    80.504,
+    53.493,
+    44.763,
+    43.093,
+    41.033,
+    48.401,
+    45.385,
+    76.365,
+    62.104,
+    59.942,
+    65.092,
+    62.419,
+    92.3,
+    48.839,
+    73.607
+  ],
+  "p95_ms": 100.71
+}

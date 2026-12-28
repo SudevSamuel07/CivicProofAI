@@ -1,0 +1,90 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.1",
+  "packages": {
+    "fastapi": "0.170.1",
+    "uvicorn": "0.58.0",
+    "pydantic": "2.14.4"
+  },
+  "model": null,
+  "concurrency": 1,
+  "repetitions": 3,
+  "profiles": [
+    {
+      "state": "Telangana",
+      "age": 17
+    },
+    {
+      "state": "Telangana",
+      "age": 18
+    },
+    {
+      "state": "Telangana",
+      "age": 51
+    },
+    {
+      "state": "Telangana",
+      "age": 70
+    },
+    {
+      "state": "Telangana",
+      "age": 71
+    },
+    {
+      "state": "Karnataka",
+      "age": 17
+    },
+    {
+      "state": "Karnataka",
+      "age": 18
+    },
+    {
+      "state": "Karnataka",
+      "age": 51
+    },
+    {
+      "state": "Karnataka",
+      "age": 70
+    },
+    {
+      "state": "Karnataka",
+      "age": 71
+    }
+  ],
+  "requests": 30,
+  "elapsed_seconds": 0.19357460003811866,
+  "failures": [],
+  "raw_ms": [
+    41.994,
+    16.568,
+    2.895,
+    3.018,
+    2.409,
+    2.84,
+    3.814,
+    3.5,
+    3.325,
+    2.892,
+    3.175,
+    2.613,
+    3.03,
+    24.323,
+    3.418,
+    3.167,
+    24.533,
+    2.269,
+    3.35,
+    2.944,
+    3.156,
+    2.945,
+    3.494,
+    3.773,
+    3.398,
+    3.536,
+    3.772,
+    4.056,
+    3.891,
+    3.177
+  ],
+  "p95_ms": 24.533
+}

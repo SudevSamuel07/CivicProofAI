@@ -1,0 +1,12 @@
+*
+!app/
+!agentproof/
+!docs/
+!docs/experiment.json
+!evaluate.py
+!worker.py
+!requirements.txt
+**/__pycache__/
+**/build/
+**/*.egg-info/
+**/*.db*

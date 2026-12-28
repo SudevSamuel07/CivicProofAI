@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgentProof • Execution inspector</title>
+<style>
+body{margin:4vw auto;padding:0 5%;max-width:1050px;background:#f4f6ef;color:#163c38;font:16px/1.55 system-ui}
+h1{font:44px Georgia;margin-bottom:6px}a{color:#14605a}button,select{cursor:pointer;background:#144840;color:white;padding:11px 16px;border:none;border-radius:7px;font:inherit;max-width:100%}
+article,section{background:white;border:1px solid #d3ded7;padding:16px;border-radius:12px;margin:10px 0}
+article{display:grid;grid-template-columns:1fr 2fr auto;gap:12px;align-items:center}
+strong{color:#952e17}pre{white-space:pre-wrap;overflow-wrap:anywhere}progress{width:100%;accent-color:#257b68}
+@media(max-width:620px){article{grid-template-columns:1fr}}
+</style>
+<a href="/">← CivicProof</a><h1>AgentProof</h1>
+<p>Execution inspector · latest 30 stored runs · synthetic profiles</p>
+<select aria-label="Execution" id="runs"></select> <button id="refresh">Refresh</button>
+<section id="detail">Run a search in CivicProof to record a trace.</section>
+<div id="timeline"></div><pre aria-live="polite" id="result"></pre>
+<h2>Offline fault experiment</h2><p>Paired synthetic scenarios. Timings exclude HTTP and persistent storage.</p><div id="stats"></div>
+<script>
+const el=id=>document.getElementById(id)
+function add(p,tag,text){let n=document.createElement(tag);n.textContent=text;p.append(n);return n}
+let data=[]
+async function load(){
+ data=await (await fetch('/agentproof/runs')).json()
+ el('runs').replaceChildren()
+ data.forEach(r=>add(el('runs'),'option',r.started.slice(0,19)+' UTC · '+r.status+' · '+r.id.slice(0,8)))
+ if(data.length)show()
+}
+function show(){
+ let r=data[el('runs').selectedIndex]
+ el('detail').textContent=r.workflow+' · '+r.ms+' ms · '+r.tokens+' tokens · '+r.model+' · Trace '+r.trace_id
+ el('timeline').replaceChildren();el('result').textContent=''
+ r.events.forEach((e,i)=>{
+ let a=add(el('timeline'),'article','')
+ add(a,e.passed?'b':'strong',(i+1)+' / '+e.stage+' · '+(e.passed?'pass':e.error||'failed'))
+ let box=add(a,'div',e.tool+' · +'+e.offset_ms+' ms · '+e.ms+' ms')
+ let bar=add(box,'progress','');bar.max=r.ms;bar.value=e.offset_ms+e.ms
+ add(a,'button','Replay check').onclick=async()=>{
+ const check=await (await fetch('/agentproof/runs/'+r.id+'/replay?stage='+i)).json()
+ el('result').textContent=JSON.stringify({check,output:e.output,expected:e.reference},null,2)
+ }
+ })
+}
+el('runs').onchange=show;el('refresh').onclick=load;load()
+fetch('/experiment').then(r=>r.json()).then(d=>{
+ for(const [name,m] of Object.entries(d.summary||{}))add(el('stats'),'section',name+' · '+m.completed+'/'+m.count+' completed · P95 '+m.p95_ms+' ms · '+m.replay+' consistent replays')
+ if(d.examples?.length)add(el('stats'),'p','Example withheld case · '+d.examples[0].fault+' fault · '+d.examples[0].steps+' stages')
+})
+</script></html>
