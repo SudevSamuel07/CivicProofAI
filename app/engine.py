@@ -4,12 +4,16 @@ from pathlib import Path
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
-CATALOG = json.loads(Path(__file__).with_name("catalog.json").read_text(encoding="utf8"))
+CATALOG = json.loads(
+    Path(__file__).with_name("catalog.json").read_text(encoding="utf8")
+)
 
 
 class Profile(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     state: Literal["Telangana", "Karnataka"]
+    language: Literal["en", "hi", "te"] = "en"
+    document: Literal["sample-18", "sample-52", "sample-70"] | None = None
     age: int | None = Field(default=None, ge=0, le=120)
     topic: Literal["all", "insurance", "pension", "marriage"] = "all"
 

@@ -1,6 +1,14 @@
-# CivicProof AI • milestone 1
+# CivicProof AI and AgentProof • milestone 2
 
-Phase 0 planning and first vertical slice delivered. Phase 1 backend foundation in progress. Eight weeks at roughly 15–20 hours per week is a planning assumption for a narrow portfolio MVP. Full production operations, 50 schemes, extensive multilingual review and a real study likely need further cycles.
+The initial roadmap below is a release checklist. Partial implementation now spans phases 1–8. The public release remains pending.
+
+- [x] Independent AgentProof source, installable wheel, CLI, recording SDK, REST router, SQLAlchemy execution table, stage replay and regression helpers.
+- [x] LangGraph workflow with one repair, synthetic document consistency, localized outcome templates, SQLite checkpoints and trace inspection.
+- [x] Local Celery batch, paired fault experiment, development retrieval probes and HTTP timing. See docs/RESULTS.md and raw JSON.
+- [x] 146 tests passed with 93.35% statement coverage. Three SDK tests also passed in an isolated installation with one Starlette HTTPX deprecation warning.
+- [ ] Docker engine unavailable after startup attempts. Both Compose configurations parsed. Verify PostgreSQL, pgvector, real Redis/Celery, OTLP collection, Grafana and hosted CI. No distributed benchmark yet.
+- [ ] Harden dashboard access, retention, redaction and checkpoint recovery. Add external integrations, held-out retrieval queries, independent human-labelled claims, translation review, OCR and a larger verified catalogue. Local judge adapters were tested with mocked HTTP only.
+- [ ] Prior to any publication review Git author metadata, license, package naming and release approvals. No publication or paid deployment performed.
 
 ## Checklist and release gates
 
@@ -16,11 +24,6 @@ Phase 0 planning and first vertical slice delivered. Phase 1 backend foundation 
 - [ ] Week 8 / phases 8–9: load, security and failure tests, coverage, backups and restore drill, approved publication, demo, documentation and evidence-based interview materials.
 - [ ] Later: 30–50 schemes, 1,000 scenarios, Kannada, isolated OCR, reranking, usability study and production infrastructure. Treat all targets as unmeasured until tested.
 
-## Evidence and limits
-
-22 pytest cases passed on Windows with one Starlette HTTPX deprecation warning. pip check, JavaScript syntax and Compose configuration passed. GET health and POST screening verified on loopback. [Raw benchmark](docs/baseline.json) records 30 requests, zero failures and P95 24.533 ms. No model or accuracy evaluation. Docker engine unavailable, browser interactions, Linux build and hosted Actions untested. GitHub CLI authentication check unsuccessful. No remote, publication or cloud deployment. Four excerpts only, two active age checks. See DECISIONS.md for source and hardware limitations.
-
 ## Continuation prompt
 
-Read PROJECT_STATUS.md, ARCHITECTURE.md and DECISIONS.md in civicproof-ai. Run pytest, preserve the cited demo, then implement phase 1 versioned PostgreSQL storage and migration tests. Verify Docker availability before starting services. Keep profiles synthetic and ask before publishing or spending.
-
+Read PROJECT_STATUS.md, ARCHITECTURE.md, DECISIONS.md and docs/RESULTS.md. Keep agentproof independently installable. Run pytest with coverage. Check Docker engine access and validate compose.full.yaml with actual PostgreSQL, pgvector, Redis workers and exported traces. Keep live measurements distinct from local substitutes. Do not publish or spend without approval.

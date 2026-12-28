@@ -1,0 +1,325 @@
+{
+  "keyword": {
+    "recall_at_1": 0.3333333333333333,
+    "raw": [
+      {
+        "query": "life",
+        "state": "Telangana",
+        "expected": "PMJJBY",
+        "ids": [
+          "PMJJBY"
+        ],
+        "us": 60.3
+      },
+      {
+        "query": "survivor",
+        "state": "Telangana",
+        "expected": "PMJJBY",
+        "ids": [],
+        "us": 30.6
+      },
+      {
+        "query": "death",
+        "state": "Telangana",
+        "expected": "PMJJBY",
+        "ids": [],
+        "us": 24.7
+      },
+      {
+        "query": "accident",
+        "state": "Telangana",
+        "expected": "PMSBY",
+        "ids": [
+          "PMSBY"
+        ],
+        "us": 25.5
+      },
+      {
+        "query": "injury",
+        "state": "Telangana",
+        "expected": "PMSBY",
+        "ids": [],
+        "us": 22.4
+      },
+      {
+        "query": "accidental",
+        "state": "Telangana",
+        "expected": "PMSBY",
+        "ids": [],
+        "us": 21.4
+      },
+      {
+        "query": "pension",
+        "state": "Karnataka",
+        "expected": "SSY",
+        "ids": [
+          "SSY"
+        ],
+        "us": 23.6
+      },
+      {
+        "query": "retirement",
+        "state": "Karnataka",
+        "expected": "SSY",
+        "ids": [],
+        "us": 21.0
+      },
+      {
+        "query": "elderly",
+        "state": "Karnataka",
+        "expected": "SSY",
+        "ids": [],
+        "us": 19.8
+      },
+      {
+        "query": "marriage",
+        "state": "Telangana",
+        "expected": "KL",
+        "ids": [
+          "KL"
+        ],
+        "us": 21.3
+      },
+      {
+        "query": "bride",
+        "state": "Telangana",
+        "expected": "KL",
+        "ids": [],
+        "us": 19.9
+      },
+      {
+        "query": "wedding",
+        "state": "Telangana",
+        "expected": "KL",
+        "ids": [],
+        "us": 19.2
+      }
+    ]
+  },
+  "vector": {
+    "recall_at_1": 1.0,
+    "raw": [
+      {
+        "query": "life",
+        "state": "Telangana",
+        "expected": "PMJJBY",
+        "ids": [
+          "PMJJBY"
+        ],
+        "us": 22.4
+      },
+      {
+        "query": "survivor",
+        "state": "Telangana",
+        "expected": "PMJJBY",
+        "ids": [
+          "PMJJBY"
+        ],
+        "us": 20.8
+      },
+      {
+        "query": "death",
+        "state": "Telangana",
+        "expected": "PMJJBY",
+        "ids": [
+          "PMJJBY"
+        ],
+        "us": 20.3
+      },
+      {
+        "query": "accident",
+        "state": "Telangana",
+        "expected": "PMSBY",
+        "ids": [
+          "PMSBY"
+        ],
+        "us": 20.2
+      },
+      {
+        "query": "injury",
+        "state": "Telangana",
+        "expected": "PMSBY",
+        "ids": [
+          "PMSBY"
+        ],
+        "us": 20.3
+      },
+      {
+        "query": "accidental",
+        "state": "Telangana",
+        "expected": "PMSBY",
+        "ids": [
+          "PMSBY"
+        ],
+        "us": 20.2
+      },
+      {
+        "query": "pension",
+        "state": "Karnataka",
+        "expected": "SSY",
+        "ids": [
+          "SSY"
+        ],
+        "us": 20.5
+      },
+      {
+        "query": "retirement",
+        "state": "Karnataka",
+        "expected": "SSY",
+        "ids": [
+          "SSY"
+        ],
+        "us": 20.2
+      },
+      {
+        "query": "elderly",
+        "state": "Karnataka",
+        "expected": "SSY",
+        "ids": [
+          "SSY"
+        ],
+        "us": 19.6
+      },
+      {
+        "query": "marriage",
+        "state": "Telangana",
+        "expected": "KL",
+        "ids": [
+          "KL"
+        ],
+        "us": 20.6
+      },
+      {
+        "query": "bride",
+        "state": "Telangana",
+        "expected": "KL",
+        "ids": [
+          "KL"
+        ],
+        "us": 21.9
+      },
+      {
+        "query": "wedding",
+        "state": "Telangana",
+        "expected": "KL",
+        "ids": [
+          "KL"
+        ],
+        "us": 19.7
+      }
+    ]
+  },
+  "hybrid": {
+    "recall_at_1": 1.0,
+    "raw": [
+      {
+        "query": "life",
+        "state": "Telangana",
+        "expected": "PMJJBY",
+        "ids": [
+          "PMJJBY"
+        ],
+        "us": 22.5
+      },
+      {
+        "query": "survivor",
+        "state": "Telangana",
+        "expected": "PMJJBY",
+        "ids": [
+          "PMJJBY"
+        ],
+        "us": 21.7
+      },
+      {
+        "query": "death",
+        "state": "Telangana",
+        "expected": "PMJJBY",
+        "ids": [
+          "PMJJBY"
+        ],
+        "us": 20.3
+      },
+      {
+        "query": "accident",
+        "state": "Telangana",
+        "expected": "PMSBY",
+        "ids": [
+          "PMSBY"
+        ],
+        "us": 21.3
+      },
+      {
+        "query": "injury",
+        "state": "Telangana",
+        "expected": "PMSBY",
+        "ids": [
+          "PMSBY"
+        ],
+        "us": 25.4
+      },
+      {
+        "query": "accidental",
+        "state": "Telangana",
+        "expected": "PMSBY",
+        "ids": [
+          "PMSBY"
+        ],
+        "us": 21.2
+      },
+      {
+        "query": "pension",
+        "state": "Karnataka",
+        "expected": "SSY",
+        "ids": [
+          "SSY"
+        ],
+        "us": 22.0
+      },
+      {
+        "query": "retirement",
+        "state": "Karnataka",
+        "expected": "SSY",
+        "ids": [
+          "SSY"
+        ],
+        "us": 21.2
+      },
+      {
+        "query": "elderly",
+        "state": "Karnataka",
+        "expected": "SSY",
+        "ids": [
+          "SSY"
+        ],
+        "us": 20.5
+      },
+      {
+        "query": "marriage",
+        "state": "Telangana",
+        "expected": "KL",
+        "ids": [
+          "KL"
+        ],
+        "us": 20.9
+      },
+      {
+        "query": "bride",
+        "state": "Telangana",
+        "expected": "KL",
+        "ids": [
+          "KL"
+        ],
+        "us": 20.3
+      },
+      {
+        "query": "wedding",
+        "state": "Telangana",
+        "expected": "KL",
+        "ids": [
+          "KL"
+        ],
+        "us": 20.2
+      }
+    ]
+  }
+}

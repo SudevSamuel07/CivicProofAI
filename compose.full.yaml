@@ -1,0 +1,55 @@
+x-settings: &settings
+  DATABASE_URL: postgresql+psycopg://civic:${POSTGRES_PASSWORD:?set alphanumeric password}@postgres/civic
+  SEARCH_DSN: postgresql://civic:${POSTGRES_PASSWORD}@postgres/civic
+  REDIS_URL: redis://queue:6379/0
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: civic
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civic"]
+      interval: 5s
+      retries: 20
+  queue:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes: ["redis:/data"]
+  seed:
+    build: .
+    environment: *settings
+    depends_on:
+      postgres: {condition: service_healthy}
+    command: ["python","-c","from app.search import seed;seed()"]
+  api:
+    environment: *settings
+    depends_on:
+      seed: {condition: service_completed_successfully}
+  worker:
+    build: .
+    environment: *settings
+    depends_on:
+      queue: {condition: service_started}
+      seed: {condition: service_completed_successfully}
+    command: ["celery","-A","worker:queue","worker","--concurrency=2","--loglevel=WARNING"]
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports: ["127.0.0.1:16686:16686"]
+  prometheus:
+    image: prom/prometheus:latest
+    volumes: ["./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set local password}
+    volumes: ["./infra/datasources.yaml:/etc/grafana/provisioning/datasources/source.yaml:ro"]
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  pg: {}
+  redis: {}

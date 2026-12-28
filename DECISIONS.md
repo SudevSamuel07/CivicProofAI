@@ -15,3 +15,7 @@
 
 Why withhold a result? Disputed evidence prevents a reliable comparison even when the input is complete. Why measure HTTP separately? A slow provider can mask regressions in validation or database access. Why avoid caching profiles? Reuse public source versions instead, reducing privacy exposure and simplifying invalidation.
 
+
+## Milestone 2
+
+The initial stack decisions above are historical. LangGraph now coordinates a bounded repair path. AgentProof is a separate Python distribution inside the same source tree so integration changes can be tested together. Keep application policy out of the SDK. A small explicit concept vocabulary makes vector ranking reproducible on CPU but has no learned generalization. Read docs/RESULTS.md for the distinction between offline fault recovery and independent accuracy evaluation.

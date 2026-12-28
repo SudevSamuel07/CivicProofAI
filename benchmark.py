@@ -1,4 +1,5 @@
 """Local, sequential HTTP measurements. Run against a separate Uvicorn process."""
+import os
 import json
 import platform
 from importlib.metadata import version
@@ -13,13 +14,13 @@ errors = []
 start = perf_counter()
 for repeat in range(3):
     for index, profile in enumerate(profiles):
-        request = Request("http://127.0.0.1:8000/v1/discover", json.dumps(profile).encode(),
+        request = Request("http://127.0.0.1:"+os.getenv("UVICORN_PORT","8000")+"/v1/discover", json.dumps(profile).encode(),
                           {"Content-Type": "application/json"})
         before = perf_counter()
         try:
             with urlopen(request, timeout=3) as response:
                 result = json.load(response)
-            if len(result["results"]) != 3:
+            if len(result["results"]) != 3 or not result.get("execution_id"):
                 raise ValueError("Unexpected count")
             samples.append(round((perf_counter() - before) * 1000, 3))
         except (OSError, ValueError, KeyError) as exc:
