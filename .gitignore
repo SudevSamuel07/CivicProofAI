@@ -19,3 +19,11 @@ htmlcov/
 *.egg-info/
 .ruff_cache/
 .mypy_cache/
+
+*.db*
+*.sqlite-*
+*.jsonl
+.uv-cache/
+
+build/
+*.whl
