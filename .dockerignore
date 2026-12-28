@@ -1,0 +1,7 @@
+*
+!app/
+!app/*.py
+!app/catalog.json
+!app/index.html
+!requirements.txt
+**/__pycache__/
